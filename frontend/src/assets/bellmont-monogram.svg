@@ -1,0 +1,7 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="128" height="128" rx="24" fill="#142B45"></rect>
+  <rect x="14" y="14" width="100" height="100" rx="20" stroke="#C0A16B" stroke-width="4"></rect>
+  <text x="64" y="72" text-anchor="middle" font-size="42" font-family="Georgia, serif" fill="#F8F5EE">UB</text>
+  <path d="M24 96C34 104 45 108 55 110" stroke="#C0A16B" stroke-width="3"></path>
+  <path d="M104 96C94 104 83 108 73 110" stroke="#C0A16B" stroke-width="3"></path>
+</svg>

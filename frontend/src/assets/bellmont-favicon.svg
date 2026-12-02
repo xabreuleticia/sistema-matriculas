@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+
+  <rect width="128" height="128" rx="18" fill="#142B45"></rect>
+
+  <path d="M24 18 H104 V67
+    Q104 100 64 115
+    Q24 100 24 67Z" fill="#0C1C2D" stroke="#C0A16B" stroke-width="3"></path>
+
+  <path d="M40 15 L34 5 L50 10 L64 2
+    L78 10 L94 5 L88 15Z" fill="#C0A16B"></path>
+
+  <text x="64" y="76" font-family="Georgia, serif" font-size="45" text-anchor="middle" fill="#F8F5EE">UB</text>
+
+  <path d="M40 86 Q64 99 88 86" stroke="#C0A16B" stroke-width="2" fill="none"></path>
+
+</svg>

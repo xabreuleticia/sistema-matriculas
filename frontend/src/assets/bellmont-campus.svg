@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 850">
+
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0C1C2D"></stop>
+      <stop offset="1" stop-color="#32465A"></stop>
+    </linearGradient>
+
+    <pattern id="stone" width="55" height="28" patternUnits="userSpaceOnUse">
+
+      <rect width="55" height="28" fill="#B9AA8B"></rect>
+      <path d="M0 0 H55 M0 14 H55 M27 0 V14 M0 14 V28" stroke="#82775F" stroke-width="1"></path>
+    </pattern>
+
+    <g id="window">
+      <path d="M0 94 V37 Q0 16 24 0
+        Q48 16 48 37 V94Z" fill="#142B45" stroke="#D5C29B" stroke-width="5"></path>
+
+      <path d="M24 8 V94 M2 49 H46" stroke="#B3A485" stroke-width="3"></path>
+    </g>
+
+    <g id="arch">
+      <path d="M0 170 V75 Q0 25 55 0
+        Q110 25 110 75 V170Z" fill="#172B3C" stroke="#B9AA8B" stroke-width="12"></path>
+
+      <path d="M9 170 V77 Q9 34 55 11
+        Q101 34 101 77 V170" stroke="#D5C29B" fill="none" stroke-width="3"></path>
+    </g>
+  </defs>
+
+  <rect width="1000" height="850" fill="url(#sky)"></rect>
+
+  <!-- Torres -->
+
+  <g fill="url(#stone)" stroke="#776D58" stroke-width="3">
+
+    <rect x="30" y="270" width="220" height="530"></rect>
+    <rect x="750" y="270" width="220" height="530"></rect>
+
+    <path d="M20 270 L140 110 L260 270Z"></path>
+    <path d="M740 270 L860 110 L980 270Z"></path>
+
+    <rect x="250" y="360" width="500" height="440"></rect>
+
+    <path d="M230 360 L500 150 L770 360Z"></path>
+
+    <rect x="420" y="420" width="160" height="380"></rect>
+  </g>
+
+  <!-- Telhado -->
+
+  <g fill="#45505A" stroke="#9B8B6B" stroke-width="3">
+    <path d="M20 270 L140 110 L260 270Z"></path>
+    <path d="M740 270 L860 110 L980 270Z"></path>
+    <path d="M230 360 L500 150 L770 360Z"></path>
+  </g>
+
+  <!-- Janelas superiores -->
+
+  <use href="#window" x="65" y="310"></use>
+  <use href="#window" x="167" y="310"></use>
+
+  <use href="#window" x="785" y="310"></use>
+  <use href="#window" x="887" y="310"></use>
+
+  <use href="#window" x="280" y="395"></use>
+  <use href="#window" x="360" y="395"></use>
+  <use href="#window" x="592" y="395"></use>
+  <use href="#window" x="672" y="395"></use>
+
+  <!-- Janela circular central -->
+
+  <circle cx="500" cy="300" r="43" fill="#142B45" stroke="#C0A16B" stroke-width="7"></circle>
+
+  <circle cx="500" cy="300" r="16" fill="none" stroke="#C0A16B" stroke-width="3"></circle>
+
+  <path d="M500 257 V343 M457 300 H543
+    M470 270 L530 330 M470 330 L530 270" stroke="#C0A16B" stroke-width="3"></path>
+
+  <!-- Arcos do térreo -->
+
+  <use href="#arch" x="80" y="630"></use>
+  <use href="#arch" x="225" y="630"></use>
+  <use href="#arch" x="445" y="610"></use>
+  <use href="#arch" x="665" y="630"></use>
+  <use href="#arch" x="810" y="630"></use>
+
+  <!-- Ornamentos -->
+
+  <path d="M30 535 H970 M30 550 H970" stroke="#D5C29B" stroke-width="7"></path>
+
+  <path d="M0 810 H1000 M0 825 H1000 M0 840 H1000" stroke="#A39881" stroke-width="5"></path>
+
+</svg>

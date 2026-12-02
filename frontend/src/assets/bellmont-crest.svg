@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 320">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E7D2A2"></stop>
+      <stop offset=".5" stop-color="#C0A16B"></stop>
+      <stop offset="1" stop-color="#92713D"></stop>
+    </linearGradient>
+
+    <g id="leaf">
+      <path d="M0 0 Q-16 -12 -3 -31 Q10 -14 0 0Z" fill="url(#gold)"></path>
+      <path d="M0 0 L-3 -24" stroke="#92713D" stroke-width="1" fill="none"></path>
+    </g>
+
+    <g id="laurel">
+      <path d="M145 278 Q15 240 37 79" fill="none" stroke="#C0A16B" stroke-width="3"></path>
+
+      <use href="#leaf" transform="translate(119 269) rotate(-65)"></use>
+      <use href="#leaf" transform="translate(95 257) rotate(-53)"></use>
+      <use href="#leaf" transform="translate(74 240) rotate(-42)"></use>
+      <use href="#leaf" transform="translate(55 218) rotate(-35)"></use>
+      <use href="#leaf" transform="translate(43 193) rotate(-25)"></use>
+      <use href="#leaf" transform="translate(35 165) rotate(-12)"></use>
+      <use href="#leaf" transform="translate(34 137) rotate(0)"></use>
+      <use href="#leaf" transform="translate(37 110) rotate(12)"></use>
+      <use href="#leaf" transform="translate(42 87) rotate(20)"></use>
+
+      <use href="#leaf" transform="translate(97 256) rotate(50)"></use>
+      <use href="#leaf" transform="translate(68 234) rotate(48)"></use>
+      <use href="#leaf" transform="translate(47 205) rotate(40)"></use>
+      <use href="#leaf" transform="translate(36 173) rotate(35)"></use>
+      <use href="#leaf" transform="translate(35 142) rotate(28)"></use>
+      <use href="#leaf" transform="translate(39 113) rotate(28)"></use>
+    </g>
+  </defs>
+
+  <!-- Coroa heráldica -->
+
+  <path d="M105 55 L94 24 L122 38 L150 10 L178 38 L206 24 L195 55Z" fill="url(#gold)" stroke="#E7D2A2" stroke-width="1.5"></path>
+
+  <path d="M104 62 H196" stroke="#C0A16B" stroke-width="5"></path>
+
+  <circle cx="94" cy="22" r="5" fill="#C0A16B"></circle>
+  <circle cx="206" cy="22" r="5" fill="#C0A16B"></circle>
+  <circle cx="150" cy="9" r="5" fill="#C0A16B"></circle>
+
+  <!-- Louros -->
+
+  <use href="#laurel"></use>
+  <use href="#laurel" transform="translate(300 0) scale(-1 1)"></use>
+
+  <!-- Escudo -->
+
+  <path d="M70 73 Q150 57 230 73
+    V167 Q230 230 150 270
+    Q70 230 70 167Z" fill="#142B45" stroke="url(#gold)" stroke-width="7"></path>
+
+  <path d="M82 84 Q150 71 218 84
+    V166 Q218 220 150 255
+    Q82 220 82 166Z" fill="#0C1C2D" stroke="#C0A16B" stroke-width="1.5"></path>
+
+  <!-- Tocha -->
+
+  <path d="M150 87
+    C126 107 151 112 134 131
+    C129 143 143 150 151 149
+    C172 146 179 130 168 113
+    C164 125 155 117 158 106
+    Q160 96 150 87Z" fill="url(#gold)"></path>
+
+  <path d="M133 151 H167 L160 162 H140Z" fill="url(#gold)"></path>
+
+  <path d="M144 162 H156 L153 193 H147Z" fill="#C0A16B"></path>
+
+  <!-- Livro aberto -->
+
+  <path d="M94 169
+    Q122 159 150 180
+    Q178 159 206 169
+    V209
+    Q177 201 150 220
+    Q123 201 94 209Z" fill="#F8F5EE" stroke="#C0A16B" stroke-width="2.5"></path>
+
+  <path d="M150 180 V220" stroke="#92713D" stroke-width="2"></path>
+
+  <g stroke="#536170" stroke-width="1.5" fill="none">
+    <path d="M103 178 Q124 172 142 187"></path>
+    <path d="M103 187 Q124 181 142 196"></path>
+    <path d="M103 196 Q124 190 142 205"></path>
+
+    <path d="M158 187 Q176 172 197 178"></path>
+    <path d="M158 196 Q176 181 197 187"></path>
+    <path d="M158 205 Q176 190 197 196"></path>
+  </g>
+
+  <!-- Ornamento inferior -->
+
+  <path d="M150 229 L155 236 L150 244 L145 236Z" fill="#C0A16B"></path>
+
+  <!-- Faixa do lema -->
+
+  <path d="M25 266 L9 252 L25 287 L48 280Z" fill="#92713D"></path>
+
+  <path d="M275 266 L291 252 L275 287 L252 280Z" fill="#92713D"></path>
+
+  <path d="M25 259
+    Q150 291 275 259
+    L269 291
+    Q150 321 31 291Z" fill="url(#gold)" stroke="#E7D2A2" stroke-width="1.5"></path>
+
+  <path id="motto" d="M37 282 Q150 308 263 282" fill="none"></path>
+
+  <text font-family="Georgia, serif" font-size="13" font-weight="bold" letter-spacing=".8" fill="#142B45">
+
+    <textPath href="#motto" startOffset="50%" text-anchor="middle">
+      SCIENTIA ET INTEGRITAS
+    </textPath>
+
+  </text>
+</svg>
