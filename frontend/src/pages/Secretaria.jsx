@@ -182,50 +182,45 @@ export default function Secretaria({ credenciais, aba }) {
   const secao = secoes[aba]
 
   async function carregar() {
-
     const chaves = Object.keys(secoes)
-
     const resultado = await Promise.all(
-
-      chaves.map(chave =>
-        api(`/secretaria/${chave}`, credenciais)
-      )
-
+      chaves.map(chave => api(`/secretaria/${chave}`, credenciais))
     )
-
-    setDados(
-
-      Object.fromEntries(
-
-        chaves.map((chave, i) => [
-          chave,
-          resultado[i]
-        ])
-
-      )
-
-    )
+    setDados(Object.fromEntries(
+      chaves.map((chave, i) => [chave, resultado[i]])
+    ))
   }
 
   useEffect(() => {
 
+    let ativo = true
+
+    async function carregar() {
+      const chaves = Object.keys(secoes)
+      const resultado = await Promise.all(
+        chaves.map(chave => api(`/secretaria/${chave}`, credenciais))
+      )
+
+      if (ativo) {
+        setDados(Object.fromEntries(
+          chaves.map((chave, i) => [chave, resultado[i]])
+        ))
+      }
+    }
+
     carregar()
+      .catch(e => {
+        if (ativo) setErro(e.message)
+      })
+      .finally(() => {
+        if (ativo) setCarregando(false)
+      })
 
-      .catch(e => setErro(e.message))
-
-      .finally(() => setCarregando(false))
+    return () => {
+      ativo = false
+    }
 
   }, [credenciais])
-
-  useEffect(() => {
-
-    setForm(formularios[aba] || {})
-
-    setEditando(null)
-    setErro('')
-    setMensagem('')
-
-  }, [aba])
 
   function alterar(campo, valor) {
 

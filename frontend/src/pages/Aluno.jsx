@@ -54,17 +54,11 @@ export default function Aluno({
   const [ocupado, setOcupado] = useState(false)
 
   async function carregar() {
-
     const [s, c, d, m] = await Promise.all([
-
       api('/aluno/semestres', credenciais),
-
       api('/aluno/cursos', credenciais),
-
       api('/aluno/disciplinas', credenciais),
-
       api('/aluno/matriculas', credenciais)
-
     ])
 
     setSemestres(s)
@@ -73,46 +67,68 @@ export default function Aluno({
     setMatriculas(m)
 
     setSemestreId(anterior => {
-
-      if (s.some(item => item.id === anterior)) {
-
-        return anterior
-
-      }
+      if (s.some(item => item.id === anterior)) return anterior
 
       const hoje = new Intl.DateTimeFormat('sv-SE', {
-
         timeZone: 'America/Sao_Paulo',
-
         year: 'numeric',
         month: '2-digit',
         day: '2-digit'
-
       }).format(new Date())
 
       const aberto = s.find(item =>
-
         !item.encerrado &&
-
         hoje >= item.inicioMatriculas &&
-
         hoje <= item.fimMatriculas
-
       )
 
       return aberto?.id || s[0]?.id || ''
-
     })
-
   }
 
   useEffect(() => {
 
+    let ativo = true
+
+    async function carregar() {
+
+      const [s, c, d, m] = await Promise.all([
+        api('/aluno/semestres', credenciais),
+        api('/aluno/cursos', credenciais),
+        api('/aluno/disciplinas', credenciais),
+        api('/aluno/matriculas', credenciais)
+      ])
+
+      if (!ativo) return
+
+      setSemestres(s)
+      setCursos(c)
+      setDisciplinas(d)
+      setMatriculas(m)
+      setSemestreId(anterior => {
+        if (s.some(item => item.id === anterior)) return anterior
+        const hoje = new Intl.DateTimeFormat('sv-SE', {
+          timeZone: 'America/Sao_Paulo',
+          year: 'numeric', month: '2-digit', day: '2-digit'
+        }).format(new Date())
+        const aberto = s.find(item =>
+          !item.encerrado && hoje >= item.inicioMatriculas && hoje <= item.fimMatriculas
+        )
+        return aberto?.id || s[0]?.id || ''
+      })
+    }
+
     carregar()
+      .catch(e => {
+        if (ativo) setErro(e.message)
+      })
+      .finally(() => {
+        if (ativo) setCarregando(false)
+      })
 
-      .catch(e => setErro(e.message))
-
-      .finally(() => setCarregando(false))
+    return () => {
+      ativo = false
+    }
 
   }, [credenciais])
 

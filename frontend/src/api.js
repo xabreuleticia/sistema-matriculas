@@ -4,21 +4,30 @@ export async function api(
   metodo = 'GET',
   dados = undefined
 ) {
+  const controller = new AbortController()
+  const timeout = window.setTimeout(() => controller.abort(), 15000)
+  let resposta
 
-  const resposta = await fetch(`/api${caminho}`, {
-
-    method: metodo,
-
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Basic ${credenciais}`
-    },
-
-    body: dados !== undefined
-      ? JSON.stringify(dados)
-      : undefined
-
-  })
+  try {
+    resposta = await fetch(`/api${caminho}`, {
+      method: metodo,
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Basic ${credenciais}`
+      },
+      body: dados !== undefined
+        ? JSON.stringify(dados)
+        : undefined,
+      signal: controller.signal
+    })
+  } catch (erro) {
+    if (erro.name === 'AbortError') {
+      throw new Error('O servidor demorou para responder. Verifique se o backend está iniciado.', { cause: erro })
+    }
+    throw new Error('Não foi possível conectar ao servidor. Verifique se o backend está iniciado.', { cause: erro })
+  } finally {
+    window.clearTimeout(timeout)
+  }
 
   if (!resposta.ok) {
 

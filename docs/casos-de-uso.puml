@@ -1,0 +1,39 @@
+@startuml
+left to right direction
+title Sistema de Matrículas — casos de uso
+
+actor Aluno
+actor Professor
+actor "Secretaria" as Secretaria
+
+rectangle "Sistema de Matrículas" {
+  usecase "Autenticar-se" as Login
+  usecase "Consultar oferta e períodos" as Oferta
+  usecase "Solicitar até 4 obrigatórias\ne 2 optativas" as Matricular
+  usecase "Cancelar matrícula\nno período aberto" as Cancelar
+  usecase "Finalizar inscrição\ne notificar cobrança" as Finalizar
+  usecase "Consultar disciplinas atribuídas" as Turmas
+  usecase "Consultar alunos inscritos" as Alunos
+  usecase "Gerenciar usuários" as Usuarios
+  usecase "Gerenciar cursos e disciplinas" as Curriculo
+  usecase "Definir período de matrícula" as Periodo
+  usecase "Encerrar período e apurar\nstatus das disciplinas" as Encerrar
+  usecase "Registrar cobrança" as Cobranca
+}
+
+Aluno --> Login
+Aluno --> Oferta
+Aluno --> Matricular
+Aluno --> Cancelar
+Aluno --> Finalizar
+Professor --> Login
+Professor --> Turmas
+Professor --> Alunos
+Secretaria --> Login
+Secretaria --> Usuarios
+Secretaria --> Curriculo
+Secretaria --> Periodo
+Secretaria --> Encerrar
+Finalizar .> Cobranca : <<include>>
+Encerrar .> Cobranca : <<include>>
+@enduml

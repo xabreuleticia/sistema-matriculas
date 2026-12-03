@@ -49,6 +49,7 @@ export default function App() {
       {usuario.perfil === 'SECRETARIA' && (
 
         <Secretaria
+          key={aba}
           credenciais={credenciais}
           aba={aba}
         />

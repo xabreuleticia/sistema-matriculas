@@ -1,0 +1,30 @@
+@startuml
+title Sistema de Matrículas — arquitetura
+left to right direction
+skinparam componentStyle rectangle
+
+actor "Usuário" as user
+component "Navegador" as browser
+component "Frontend React + Vite\n:5173" as frontend
+component "API REST\nSpring Boot 4 / Java 25\n:8080" as api
+database "MongoDB Atlas" as mongo
+component "Sistema de cobranças\n(coleção de notificações do protótipo)" as billing
+
+user --> browser
+browser --> frontend : HTTPS / interface
+frontend --> api : /api, HTTP Basic
+api --> mongo : Spring Data MongoDB
+api --> billing : registra cobrança
+
+package "Camadas da API" {
+  component "Controllers\nAluno, Professor, Secretaria, Auth" as controllers
+  component "Serviços\nMatrícula e cobrança" as services
+  component "Repositórios\nMongoRepository" as repositories
+}
+
+api --> controllers
+controllers --> services
+controllers --> repositories
+services --> repositories
+repositories --> mongo
+@enduml

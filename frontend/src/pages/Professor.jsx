@@ -19,7 +19,13 @@ export default function Professor({ credenciais }) {
 
   const [disciplinas, setDisciplinas] = useState([])
   const [disciplinaId, setDisciplinaId] = useState('')
-  const [alunos, setAlunos] = useState([])
+  const [resultadoAlunos, setResultadoAlunos] = useState({
+    disciplinaId: '',
+    alunos: []
+  })
+  const alunos = resultadoAlunos.disciplinaId === disciplinaId
+    ? resultadoAlunos.alunos
+    : []
 
   const [erro, setErro] = useState('')
 
@@ -66,12 +72,7 @@ export default function Professor({ credenciais }) {
 
     let ativo = true
 
-    setAlunos([])
-
     if (disciplinaId) {
-
-      setErro('')
-      setCarregandoAlunos(true)
 
       api(
 
@@ -83,7 +84,9 @@ export default function Professor({ credenciais }) {
 
         .then(resultado => {
 
-          if (ativo) setAlunos(resultado)
+          if (ativo) {
+            setResultadoAlunos({ disciplinaId, alunos: resultado })
+          }
 
         })
 
@@ -98,10 +101,6 @@ export default function Professor({ credenciais }) {
           if (ativo) setCarregandoAlunos(false)
 
         })
-
-    } else {
-
-      setCarregandoAlunos(false)
 
     }
 
@@ -201,7 +200,11 @@ export default function Professor({ credenciais }) {
 
                   value={disciplinaId}
 
-                  onChange={e => setDisciplinaId(e.target.value)}
+                  onChange={e => {
+                    setDisciplinaId(e.target.value)
+                    setCarregandoAlunos(Boolean(e.target.value))
+                    setErro('')
+                  }}
 
                 >
 

@@ -128,10 +128,7 @@ public class MatriculaService {
             )
         );
 
-        cobrancaService.atualizarSeExistir(
-            alunoId,
-            disciplina.semestreId()
-        );
+        cobrancaService.notificar(alunoId, disciplina.semestreId());
 
         return resultado;
     }

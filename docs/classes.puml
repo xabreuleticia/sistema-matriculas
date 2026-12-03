@@ -1,0 +1,98 @@
+@startuml
+title Sistema de Matrículas — modelo de classes
+skinparam classAttributeIconSize 0
+
+enum Perfil {
+  ALUNO
+  PROFESSOR
+  SECRETARIA
+}
+
+enum TipoMatricula {
+  OBRIGATORIA
+  OPTATIVA
+}
+
+enum StatusDisciplina {
+  PENDENTE
+  ATIVA
+  CANCELADA
+}
+
+class Usuario <<MongoDB: usuarios>> {
+  +String id
+  +String nome
+  +String login
+  +String senha
+  +Perfil perfil
+}
+
+class Curso <<MongoDB: cursos>> {
+  +String id
+  +String nome
+  +int creditos
+}
+
+class Semestre <<MongoDB: semestres>> {
+  +String id
+  +String nome
+  +LocalDate inicioMatriculas
+  +LocalDate fimMatriculas
+  +boolean encerrado
+  +matriculasAbertas(): boolean
+}
+
+class Disciplina <<MongoDB: disciplinas>> {
+  +String id
+  +String nome
+  +String cursoId
+  +String semestreId
+  +String professorId
+  +StatusDisciplina status
+}
+
+class Matricula <<MongoDB: matriculas>> {
+  +String id
+  +String alunoId
+  +String disciplinaId
+  +String semestreId
+  +TipoMatricula tipo
+}
+
+class Cobranca <<MongoDB: cobrancas>> {
+  +String id
+  +String alunoId
+  +String semestreId
+  +List<String> disciplinasIds
+  +Instant dataNotificacao
+  +String status
+}
+
+class MatriculaService <<service>> {
+  +matricular(alunoId, disciplinaId, tipo): Matricula
+  +cancelar(alunoId, matriculaId): void
+  +finalizarInscricao(alunoId, semestreId): Cobranca
+  +encerrarSemestre(semestreId): Semestre
+}
+
+class CobrancaService <<service>> {
+  +notificar(alunoId, semestreId): Cobranca
+  +atualizarSeExistir(alunoId, semestreId): void
+}
+
+Usuario "1" <-- "0..*" Matricula : aluno
+Usuario "1" <-- "0..*" Disciplina : professor
+Curso "1" <-- "0..*" Disciplina
+Semestre "1" <-- "0..*" Disciplina
+Disciplina "1" <-- "0..*" Matricula
+Usuario "1" <-- "0..*" Cobranca : aluno
+Semestre "1" <-- "0..*" Cobranca
+MatriculaService --> Matricula
+MatriculaService --> Disciplina
+MatriculaService --> Semestre
+MatriculaService --> CobrancaService
+CobrancaService --> Cobranca
+Usuario --> Perfil
+Matricula --> TipoMatricula
+Disciplina --> StatusDisciplina
+@enduml
